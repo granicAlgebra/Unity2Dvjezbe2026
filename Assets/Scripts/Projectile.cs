@@ -21,4 +21,11 @@ public class Projectile : MonoBehaviour
     {
         _direction = direction.normalized;
     }
+
+    // novo na 9. vježbama: na dodir se uništi
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        Debug.Log("Pogodak: " + other.name);
+        Destroy(gameObject);
+    }
 }
