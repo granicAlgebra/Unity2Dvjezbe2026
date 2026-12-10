@@ -33,7 +33,8 @@ public class PlayerAnimation : MonoBehaviour
         _animator.SetBool("IsRunning", isMoving);
         _animator.SetBool("IsGrounded", _movement.IsGrounded);
 
-        if (Input.GetMouseButtonDown(0))
+        // Fire1 = lijevi klik, left ctrl ili gumb A na gamepadu
+        if (Input.GetButtonDown("Fire1"))
             _animator.SetTrigger("Attack");
     }
 

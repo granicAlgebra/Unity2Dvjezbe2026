@@ -19,7 +19,8 @@ public class Attacker : MonoBehaviour
             Debug.Log("Stisnuli smo slovo C");
         }
 
-        if (Input.GetKeyDown(KeyCode.Space))
+        // Fire1 = lijevi klik, left ctrl ili gumb A na gamepadu
+        if (Input.GetButtonDown("Fire1"))
         {
             Instantiate(_projectilePrefab, transform.position, Quaternion.identity);
             _spriteRenderer.color = Color.red;

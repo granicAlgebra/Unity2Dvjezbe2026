@@ -9,8 +9,9 @@ public class Spikes : MonoBehaviour
         if (!other.CompareTag("Player"))
             return;
 
-        // na 10. vježbama umjesto ispisa:
-        // other.GetComponent<Health>().TakeDamage(_damage);
-        Debug.Log("Au! Šteta: " + _damage);
+        // šiljci ne znaju ništa o zdravlju — samo pozovu TakeDamage
+        Health health = other.GetComponent<Health>();
+        if (health != null)
+            health.TakeDamage(_damage);
     }
 }

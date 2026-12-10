@@ -13,7 +13,8 @@ public class Shooting : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetMouseButtonDown(0))
+        // Fire1 = lijevi klik, left ctrl ili gumb A na gamepadu
+        if (Input.GetButtonDown("Fire1"))
             FireProjectile();
     }
 

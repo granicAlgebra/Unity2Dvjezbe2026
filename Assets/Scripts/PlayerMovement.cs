@@ -42,10 +42,11 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        // tipke čitamo u Update — GetKeyDown traje samo jedan frame
+        // tipke čitamo u Update — GetButtonDown traje samo jedan frame
+        // imena iz Input Managera, pa rade i tipkovnica i gamepad
         _inputX = Input.GetAxisRaw("Horizontal");
 
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (Input.GetButtonDown("Jump"))
             _jumpRequested = true;
     }
 

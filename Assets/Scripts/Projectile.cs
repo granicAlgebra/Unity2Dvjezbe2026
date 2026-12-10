@@ -3,7 +3,8 @@ using UnityEngine;
 public class Projectile : MonoBehaviour
 {
     [SerializeField] private float _speed = 10f;
-    [SerializeField] private float _lifeTime = 2f; // sekunde 
+    [SerializeField] private float _lifeTime = 2f; // sekunde
+    [SerializeField] private int _damage = 1;
     private Vector3 _direction;
 
     void Start()
@@ -22,10 +23,13 @@ public class Projectile : MonoBehaviour
         _direction = direction.normalized;
     }
 
-    // novo na 9. vježbama: na dodir se uništi
+    // 9. vježbe: na dodir se uništi. 10. vježbe: usput napravi štetu
     void OnTriggerEnter2D(Collider2D other)
     {
-        Debug.Log("Pogodak: " + other.name);
-        Destroy(gameObject);
+        Health health = other.GetComponent<Health>();
+        if (health != null)
+            health.TakeDamage(_damage);
+
+        Destroy(gameObject);  // nestane i na zidu, i na neprijatelju
     }
 }

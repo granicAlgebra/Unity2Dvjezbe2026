@@ -63,7 +63,8 @@ public class PlayerController2 : MonoBehaviour
     private float RunOrSprint()
     {
         float speed = 0;
-        if (Input.GetKey(KeyCode.LeftShift))
+        // Fire3 = left shift, srednji klik ili gumb X na gamepadu
+        if (Input.GetButton("Fire3"))
             speed = _sprint;
         else
             speed = _running;
@@ -80,7 +81,7 @@ public class PlayerController2 : MonoBehaviour
 
         bool dashReady = _cooldownLeft <= 0f && direction != Vector3.zero;
 
-        if (Input.GetKeyDown(KeyCode.Space) && dashReady)
+        if (Input.GetButtonDown("Jump") && dashReady)
         {
             _dashLeft = _dashDuration;
             _cooldownLeft = _dashCooldown;

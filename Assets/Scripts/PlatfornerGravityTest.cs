@@ -18,7 +18,7 @@ public class PlatfornerGravityTest : MonoBehaviour
 
         transform.position += _velovity * Time.deltaTime;
 
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (Input.GetButtonDown("Jump"))
         {
             _velovity.y = _jumpForce;
             Vector3 position = transform.position;
